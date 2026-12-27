@@ -24,21 +24,21 @@
 - Typing a city and pressing Enter before the list has loaded still works.
 
 ### Task 1: Data and assets
-- [ ] `tests/landing-cities.test.js` for `landing/js/cities-logic.js`: `search(data, q, lang)`, `label(city, lang)`, `add(list, city) -> list`, `counts(list) -> {cities, countries}`, covering the Review Focus lines. Run, see it fail, implement, see it pass.
-- [ ] `scripts/build-landing-cities.mjs` writes `landing/data/cities.json` (largest cities plus capitals from `data/places.json`).
-- [ ] App layers in German and English as WebP in `landing/img/app/`, world, lights and `map.json` in `landing/data/`.
+- [x] `tests/landing-cities.test.js` for `landing/js/cities-logic.js`: `search(data, q, lang)`, `label(city, lang)`, `add(list, city) -> list`, `counts(list) -> {cities, countries}`, covering the Review Focus lines. Run, see it fail, implement, see it pass.
+- [x] `scripts/build-landing-cities.mjs` writes `landing/data/cities.json` (largest cities plus capitals from `data/places.json`).
+- [x] App layers in German and English as WebP in `landing/img/app/`, world, lights and `map.json` in `landing/data/`.
 
 ### Task 2: Hero
-- [ ] `landing/js/motion.js` (springs), `landing/js/globe.js` `makeGlobe(canvas, {width}) -> {size, view, project, arc, fill, render}`, `landing/js/hero.js` `hero(root) -> {setLang}`: intro up to 6 s, replay, drag, search, pins, counter, store hint from the third pin.
+- [x] `landing/js/motion.js` (springs), `landing/js/globe.js` `makeGlobe(canvas, {width}) -> {size, view, project, arc, fill, render}`, `landing/js/hero.js` `hero(root) -> {setLang}`: intro up to 6 s, replay, drag, search, pins, counter, store hint from the third pin.
 
 ### Task 3: Phone sections
-- [ ] `landing/js/scenes.js` `scenes(root)`: story, cities and countries switch, group map. Each starts once when visible and is keyboard operable.
+- [x] `landing/js/scenes.js` `scenes(root)`: story, cities and countries switch, group map. Each starts once when visible and is keyboard operable.
 
 ### Task 4: Route, nav, landing, footer
-- [ ] `landing/js/route.js` `route(root)`: line through `data-stop` elements following the scroll position, plane at the tip, docking into the logo. Nav stops, departure board footer.
+- [x] `landing/js/route.js` `route(root)`: line through `data-stop` elements following the scroll position, plane at the tip, docking into the logo. Nav stops, departure board footer.
 
 ### Task 5: Move the web version notice
-- [ ] Notice into root `support.html`, mirror, prune unused rules from `landing/styles.css` (still used by `map.html`).
+- [x] Notice into root `support.html`, mirror, prune unused rules from `landing/styles.css` (still used by `map.html`).
 
 ### Task 6: Verify
-- [ ] 375, 768, 1440, 1920 px, German and English, Chrome and WebKit, reduced motion, no JS, no WebGL, invite link, `npm test`, transfer size.
+- [x] 375, 768, 1440, 1920 px, German and English, Chrome and WebKit, reduced motion, no JS, no WebGL, invite link, `npm test`, transfer size.
