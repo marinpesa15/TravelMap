@@ -10,11 +10,15 @@
     "test:watch": "vitest",
     "test:rules": "PATH=\"/opt/homebrew/opt/openjdk/bin:$PATH\" npx -y firebase-tools emulators:exec --only firestore,storage --project travelmap-f4e3a \"vitest run --config vitest.rules.config.js\"",
     "build:basemap:ne": "node scripts/build-basemap-ne.mjs",
-    "build:basemap": "scripts/build-basemap.sh"
+    "build:basemap": "scripts/build-basemap.sh",
+    "test:e2e": "e2e run && e2e run --config e2e.landing.config.ts"
   },
   "devDependencies": {
+    "@e2e-dev/core": "^0.26.1",
+    "@e2e-dev/web": "^0.17.2",
     "@firebase/rules-unit-testing": "^3.0.4",
     "@protomaps/basemaps": "^5.7.2",
+    "e2e": "^0.26.1",
     "firebase": "^10.14.1",
     "geojson-vt": "^4.0.2",
     "pmtiles": "^3.2.1",

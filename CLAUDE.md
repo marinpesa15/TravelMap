@@ -26,3 +26,5 @@ iOS app (Capacitor 8, WKWebView) with a vanilla JS frontend, MapLibre + bundled 
 ### Release order for 2.0
 
 Deploy `firestore.rules`, `storage.rules` and the function only together with the forced 2.0 update: the new friends rule requires the invite token that 1.x clients do not send, so deployed earlier it would break adding friends in 1.x. Order, each step confirmed by Marin: rules and function, App Store submission, then (once 2.0 is live) `landing/app-version.json` with `latest` and `minimum` set to `2.0.0`, then `firebase deploy --only hosting`.
+
+End-to-end tests use e2e; read .claude/skills/e2e/SKILL.md before writing or running one.

@@ -6,7 +6,8 @@
   "phase": "Version 2.0 live",
   "tasks": [
     { "id": "release-2-0", "title": "TravelMap 2.0 veröffentlicht", "done": true },
-    { "id": "landing-seo", "title": "SEO für die Landingpage", "done": true }
+    { "id": "landing-seo", "title": "SEO für die Landingpage", "done": true },
+    { "id": "e2e-tests", "title": "E2E-Tests mit e2e", "done": true }
   ],
-  "updated_at": "2026-11-22T19:20:28Z"
+  "updated_at": "2026-12-27T19:31:07Z"
 }
