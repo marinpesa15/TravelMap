@@ -37,6 +37,7 @@ const BUNDLE_IGNORE = [
   'package-lock.json',
   'vitest.config.js',
   'vitest.rules.config.js',
+  'e2e*.config.ts',
   'firestore.rules',
   'storage.rules',
   'functions/**',
