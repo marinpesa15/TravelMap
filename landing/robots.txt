@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://travel.marinpesa.dev/sitemap.xml
+Sitemap: https://travel.marinpesa.com/sitemap.xml
