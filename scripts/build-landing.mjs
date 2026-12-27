@@ -27,6 +27,7 @@ export const MIRRORED = [
   'privacy.html',
   'support.html',
   'css/style.css',
+  'js/place-search.js',
   ...fs.readdirSync(path.join(root, 'icons')).filter(f => f.endsWith('.png')).sort().map(f => `icons/${f}`)
 ];
 
