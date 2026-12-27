@@ -56,9 +56,9 @@
         "image": "https://travel.marinpesa.dev/icons/icon-512-v4.png",
         "screenshot": [
           "https://travel.marinpesa.dev/img/01-karte.webp",
-          "https://travel.marinpesa.dev/img/03-laender.webp",
-          "https://travel.marinpesa.dev/img/02-seitenleiste.webp",
-          "https://travel.marinpesa.dev/img/04-gruppe.webp"
+          "https://travel.marinpesa.dev/img/05-laender.webp",
+          "https://travel.marinpesa.dev/img/02-story.webp",
+          "https://travel.marinpesa.dev/img/06-freunde.webp"
         ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
         "author": { "@id": "https://travel.marinpesa.dev/#marin" }
@@ -72,7 +72,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-v4.png">
   <!-- No web app manifest on purpose: the landing page must not install
        itself to the home screen. That was the web app's job, and it is gone. -->
-  <link rel="stylesheet" href="/styles.css?v=1">
+  <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/home.css?v=1">
   <script>
     // Language: a choice made on this page wins, then the browser's
     // preference. Without scripts the page stays German.
@@ -99,6 +100,18 @@
     }
     setLanguage(pickLanguage());
 
+    // Motion only where it is wanted. Someone who jumps to a section or comes back
+    // to a scrolled page sees the finished hero at once.
+    (function () {
+      const root = document.documentElement;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.classList.add('motion');
+      if (location.hash.length > 1 || history.scrollRestoration && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+      root.classList.add('intro');
+      // If the globe does not arrive, the page must not wait for it.
+      setTimeout(() => { if (!document.querySelector('.hero.live')) root.classList.remove('intro'); }, 4000);
+    })();
+
     document.addEventListener('DOMContentLoaded', () => {
       setLanguage(document.documentElement.dataset.lang);
       for (const button of document.querySelectorAll('[data-set-lang]')) {
@@ -115,163 +128,135 @@
   </script>
 </head>
 <body>
-  <div class="sky" aria-hidden="true">
-    <div class="globe">
-      <span class="beacon beacon-visited" style="--x:22%; --y:34%"></span>
-      <span class="beacon beacon-visited" style="--x:27%; --y:41%; animation-delay:.7s"></span>
-      <span class="beacon beacon-lived" style="--x:75%; --y:30%; animation-delay:1.4s"></span>
-      <span class="beacon beacon-visited" style="--x:18%; --y:47%; animation-delay:2.1s"></span>
-      <span class="beacon beacon-wish" style="--x:80%; --y:44%; animation-delay:2.8s"></span>
-      <span class="beacon beacon-visited" style="--x:71%; --y:38%; animation-delay:3.5s"></span>
-    </div>
-  </div>
+  <div class="sky" aria-hidden="true"><i class="night"></i><i class="warm"></i><i class="dawn"></i></div>
 
   <header class="top">
-    <a class="brand" href="/">
-      <img src="/icons/logo-mark.png" alt="" width="44" height="44">
-      <span>TravelMap</span>
-    </a>
+    <a class="brand" href="#start"><img src="/icons/logo-mark.png" alt="" width="125" height="180"><span>TravelMap</span></a>
+    <nav class="stops" aria-label="Navigation">
+      <span class="jet" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 13.2v-1.500L13.400 6.800V2.600a1.400 1.400 0 0 0-2.800 0v4.200L2.500 11.700v1.500l8.100-2.500v5.600l-2.300 1.700v1.300l3.700-1.100 3.700 1.100V18l-2.300-1.700v-5.600z"/></svg></span>
+      <a href="#story">Stories</a>
+      <a href="#countries"><span lang="de">Länder</span><span lang="en">Countries</span></a>
+      <a href="#together"><span lang="de">Gruppen</span><span lang="en">Groups</span></a>
+      <a href="#get">App</a>
+    </nav>
     <div class="langs" role="group" aria-label="Sprache / Language">
       <button type="button" data-set-lang="de" aria-pressed="true">DE</button>
       <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
     </div>
+    <a class="get" data-store-link href="#"><span lang="de">App laden</span><span lang="en">Get the app</span></a>
   </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">
-        <span lang="de">Kostenlos für iPhone</span>
-        <span lang="en">Free for iPhone</span>
-      </p>
-      <h1>
-        <span lang="de">Deine Reisen auf einer Weltkarte.</span>
-        <span lang="en">Your travels on a world map.</span>
-      </h1>
-      <p class="lead">
-        <span lang="de">Trag ein, wo du warst, und sieh zu, wie sich deine Karte füllt. Städte als Pins, Länder eingefärbt, Freunde und Gruppen auf derselben Karte.</span>
-        <span lang="en">Add the places you have been and watch your map fill up. Cities as pins, countries coloured in, friends and groups on the same map.</span>
-      </p>
-
-      <!-- The one place the App Store URL is written down. -->
-      <a id="store" class="store" href="https://apps.apple.com/de/app/travelmap/id6814927672">
-        <img lang="de" src="/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40">
-        <img lang="en" src="/app-store-badge-en.svg" alt="Download on the App Store" width="135" height="40">
-      </a>
-      <p class="store-note">
-        <span lang="de">Ab iOS 16.4. Kein Abo, keine Werbung, kein Tracking.</span>
-        <span lang="en">Requires iOS 16.4 or later. No subscription, no ads, no tracking.</span>
-      </p>
+  <main class="page">
+    <section class="hero" id="start">
+      <canvas class="globe" aria-hidden="true"></canvas>
+      <div class="marks" aria-hidden="true"></div>
+      <p class="ask" aria-hidden="true"><span lang="de"><i style="--n:0">Wo</i> <i style="--n:1">warst</i> <i style="--n:2">du</i> <i class="gold" style="--n:3">schon?</i></span><span lang="en"><i style="--n:0">Where</i> <i style="--n:1">have</i> <i style="--n:2">you</i> <i class="gold" style="--n:3">been?</i></span></p>
+      <div class="copy">
+        <h1><span lang="de"><i style="--n:0">Deine</i> <i style="--n:1">Reisen</i> <i style="--n:2">auf</i> <i style="--n:3">einer</i> <i class="gold" style="--n:4">Weltkarte.</i></span><span lang="en"><i style="--n:0">Your</i> <i style="--n:1">travels</i> <i style="--n:2">on</i> <i style="--n:3">a</i> <i class="gold" style="--n:4">world</i> <i class="gold" style="--n:5">map.</i></span></h1>
+        <p class="lead"><span lang="de">Trag ein, wo du warst, und sieh zu, wie sich deine Karte füllt. Allein oder mit Freunden.</span><span lang="en">Add the places you have been and watch your map fill up. On your own or with friends.</span></p>
+        <!-- The one place the App Store URL is written down. -->
+        <a id="store" class="store" href="https://apps.apple.com/de/app/travelmap/id6814927672"><img lang="de" src="/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40"><img lang="en" src="/app-store-badge-en.svg" alt="Download on the App Store" width="135" height="40"></a>
+        <p class="note"><span lang="de">Kostenlos für iPhone, ab iOS 16.4.</span><span lang="en">Free for iPhone, iOS 16.4 or later.</span></p>
+      </div>
+      <div class="stage" tabindex="0" role="application" aria-label="Globus / Globe"></div>
+      <div class="try">
+        <div class="count" aria-hidden="true">
+          <span lang="de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l5-3v16M10 21V3l9 4v14M13 9h2M13 13h2M13 17h2"/></svg><b>0</b><em data-one="Stadt" data-many="Städte">Städte</em></span><span lang="de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><b>0</b><em data-one="Land" data-many="Länder">Länder</em></span>
+          <span lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l5-3v16M10 21V3l9 4v14M13 9h2M13 13h2M13 17h2"/></svg><b>0</b><em data-one="City" data-many="Cities">Cities</em></span><span lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><b>0</b><em data-one="Country" data-many="Countries">Countries</em></span>
+          <button type="button" class="reset" tabindex="0"><span lang="de">Leeren</span><span lang="en">Clear</span></button>
+        </div>
+        <form autocomplete="off">
+          <label for="city"><span lang="de">Und du? Setz deinen ersten Pin.</span><span lang="en">And you? Drop your first pin.</span></label>
+          <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="city" type="text" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" enterkeyhint="go" spellcheck="false" placeholder="Stadt suchen">
+            <ul id="hits" role="listbox" aria-label="Städte / Cities" hidden></ul></div>
+        </form>
+        <p class="chips"><button type="button" data-city="38.73|-9.15|PT"><span lang="de">Lissabon</span><span lang="en">Lisbon</span></button><button type="button" data-city="35.69|139.69|JP"><span lang="de">Tokio</span><span lang="en">Tokyo</span></button><button type="button" data-city="-33.93|18.42|ZA"><span lang="de">Kapstadt</span><span lang="en">Cape Town</span></button></p>
+        <p class="more"><a data-store-link href="#"><span lang="de">In der App weitermachen</span><span lang="en">Continue in the app</span></a></p>
+        <p role="status" class="sr"></p>
+      </div>
+      <button type="button" class="again"><span lang="de">Nochmal abspielen</span><span lang="en">Play again</span></button>
     </section>
 
-    <section class="shots" aria-label="Screenshots">
-      <figure>
-        <img src="/img/01-karte.webp" width="660" height="1434" alt="TravelMap Globus mit Pins für besuchte und gelebte Städte in Europa und einem Wunschziel auf Island">
-        <figcaption><span lang="de">Städte als Pins</span><span lang="en">Cities as pins</span></figcaption>
-      </figure>
-      <figure>
-        <img src="/img/03-laender.webp" width="660" height="1434" alt="Länderansicht in TravelMap: besuchte Länder wie Frankreich, Spanien, Italien, Marokko und die Türkei sind lila eingefärbt" loading="lazy">
-        <figcaption><span lang="de">Länder eingefärbt</span><span lang="en">Countries coloured in</span></figcaption>
-      </figure>
-      <figure>
-        <img src="/img/02-seitenleiste.webp" width="660" height="1434" alt="Seitenleiste von TravelMap mit Zählern für 21 Städte und 16 Länder, Sammlungen, Freunden und Gruppen" loading="lazy">
-        <figcaption><span lang="de">Zähler, Freunde, Gruppen</span><span lang="en">Counters, friends, groups</span></figcaption>
-      </figure>
-      <figure>
-        <img src="/img/04-gruppe.webp" width="660" height="1434" alt="Gemeinsame Gruppenkarte Roadtrip Kroatien mit den Pins der Gruppe auf dem Globus" loading="lazy">
-        <figcaption><span lang="de">Gemeinsame Gruppenkarte</span><span lang="en">Shared group map</span></figcaption>
-      </figure>
-    </section>
+    <div class="rest">
+      <svg class="route" aria-hidden="true"><path class="plan"/><path class="flown glow"/><path class="flown"/><g class="tip"><path fill="#fff" d="M21.5 13.2v-1.5L13.4 6.8V2.6a1.4 1.4 0 0 0-2.8 0v4.2L2.5 11.700v1.5l8.1-2.500v5.600l-2.300 1.700v1.300l3.700-1.100 3.700 1.100V18l-2.300-1.700v-5.600z" transform="scale(1.5) rotate(90) translate(-12 -11)"/></g></svg>
 
-    <section class="features">
-      <h2>
-        <span lang="de">Mehr als eine Karte mit Punkten</span>
-        <span lang="en">More than a map with dots</span>
-      </h2>
-      <ul class="feature-list">
-        <li>
-          <span class="dot dot-visited"></span>
-          <div>
-            <h3><span lang="de">Besuchte Länder einfärben</span><span lang="en">Colour in visited countries</span></h3>
-            <p><span lang="de">Wechsle in die Länderansicht, jedes besuchte Land wird auf der Karte gefüllt.</span><span lang="en">Switch to the country view and every country you have been to is filled in.</span></p>
-          </div>
-        </li>
-        <li>
-          <span class="dot dot-visited"></span>
-          <div>
-            <h3><span lang="de">Städte als Pins</span><span lang="en">Cities as pins</span></h3>
-            <p><span lang="de">Such eine Stadt, setz sie auf die Karte. Das Land dazu wird automatisch mitgezählt.</span><span lang="en">Search a city and put it on the map. Its country is counted automatically.</span></p>
-          </div>
-        </li>
-        <li>
-          <span class="dot dot-lived"></span>
-          <div>
-            <h3><span lang="de">Dort gewohnt</span><span lang="en">Lived there</span></h3>
-            <p><span lang="de">Orte, an denen du gelebt hast, bekommen ihre eigene Markierung.</span><span lang="en">Places you have lived in get a marker of their own.</span></p>
-          </div>
-        </li>
-        <li>
-          <span class="dot dot-wish"></span>
-          <div>
-            <h3><span lang="de">Wunschliste</span><span lang="en">Wishlist</span></h3>
-            <p><span lang="de">Was noch fehlt, kommt auf die Liste und wandert mit einem Tipp zu den besuchten Orten.</span><span lang="en">Whatever is still missing goes on the list and moves to visited with one tap.</span></p>
-          </div>
-        </li>
-        <li>
-          <span class="dot dot-friends"></span>
-          <div>
-            <h3><span lang="de">Freunde und Gruppen</span><span lang="en">Friends and groups</span></h3>
-            <p><span lang="de">Verbinde dich per Einladungslink, schau dir die Karten deiner Freunde an und tragt in Gruppenkarten gemeinsam ein.</span><span lang="en">Connect through an invite link, look at your friends' maps and add places together in group maps.</span></p>
-          </div>
-        </li>
-        <li>
-          <span class="dot dot-offline"></span>
-          <div>
-            <h3><span lang="de">Offline nutzbar</span><span lang="en">Works offline</span></h3>
-            <p><span lang="de">Fast 70.000 Städte sind in der App gespeichert. Suchen und Eintragen klappt auch im Flugmodus.</span><span lang="en">Almost 70,000 cities ship with the app. Searching and adding works in airplane mode too.</span></p>
-          </div>
-        </li>
-      </ul>
-    </section>
+      <section class="scene story" id="story" data-sky="warm">
+        <div class="say" data-see data-stop=".5 -.1" data-stop-s=".972 -.06, .972 1.04">
+          <h2><span lang="de"><i style="--n:0">Jeder</i> <i style="--n:1">Pin</i> <i style="--n:2">hat</i> <i style="--n:3">eine</i> <i class="gold" style="--n:4">Geschichte.</i></span><span lang="en"><i style="--n:0">Every</i> <i style="--n:1">pin</i> <i style="--n:2">has</i> <i style="--n:3">a</i> <i class="gold" style="--n:4">story.</i></span></h2>
+          <p><span lang="de">Bis zu zehn Fotos, ein Text, deine Stimme und der Song, der dazu lief. Du entscheidest pro Story, ob deine Freunde sie sehen.</span><span lang="en">Up to ten photos, a text, your voice and the song that was playing. You decide story by story whether friends can see it.</span></p>
+        </div>
+        <div class="set" data-see data-stop=".93 .55" data-stop-s=".04 .5">
+          <div class="fan" aria-hidden="true"><img src="/img/app/lisbon-b.webp" alt="" width="640" height="1144" loading="lazy"><img src="/img/app/lisbon-c.webp" alt="" width="640" height="1144" loading="lazy"></div>
+          <div class="phone"><div class="screen"><img lang="de" src="/img/app/map-de.webp" width="880" height="1912" alt="Karte von Europa in TravelMap" loading="lazy"><img lang="en" src="/img/app/map-en.webp" width="880" height="1912" alt="Map of Europe in TravelMap" loading="lazy"><svg class="map" viewBox="0 0 440 956" aria-hidden="true"></svg><img lang="de" src="/img/app/ui-de.webp" width="880" height="1912" alt="" loading="lazy"><img lang="en" src="/img/app/ui-en.webp" width="880" height="1912" alt="" loading="lazy">
+            <div class="open">
+              <div class="shots"><img src="/img/app/lisbon-a.webp" alt="Tram 28 in Lissabon / Tram 28 in Lisbon" width="752" height="1344" loading="lazy"><img src="/img/app/lisbon-b.webp" alt="Café in Lissabon / Café in Lisbon" width="640" height="1144" loading="lazy"><img src="/img/app/lisbon-c.webp" alt="Gasse in Lissabon / Alley in Lisbon" width="640" height="1144" loading="lazy"></div>
+              <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="where"><span lang="de">Lissabon<small>14. September 2026</small></span><span lang="en">Lisbon<small>14 September 2026</small></span></p>
+              <p class="text"><span lang="de">Mit der Tram 28 hoch nach Alfama, oben am Miradouro den Sonnenuntergang angeschaut. Danach Pastéis de Nata, viel zu viele.</span><span lang="en">Tram 28 up to Alfama, then sunset over the river from the miradouro. Way too many pastéis de nata.</span></p>
+              <button type="button" class="prev" aria-label="Voriges Foto / Previous photo"></button><button type="button" class="next" aria-label="Nächstes Foto / Next photo"></button>
+            </div><div class="bar" aria-hidden="true"><b>9:41</b><span class="island"></span><svg viewBox="0 0 66 14" fill="currentColor"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6.500" width="3" height="6.500" rx="1"/><rect x="10" y="3.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><rect x="33.500" y=".500" width="27" height="12" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="35" y="2" width="24" height="9" rx="2"/><rect x="62" y="4.500" width="2" height="4" rx="1" opacity=".5"/></svg></div></div></div>
+          <div class="pill voice" aria-hidden="true"><svg viewBox="0 0 13 15" fill="currentColor"><path d="M1 1.200v12.600c0 .8.9 1.200 1.500.8l9.700-6.300c.6-.4.6-1.200 0-1.600L2.500.4C1.900 0 1 .4 1 1.200z"/></svg><span class="wave"><i style="--h:0.30;--i:0"></i><i style="--h:0.66;--i:1"></i><i style="--h:0.32;--i:2"></i><i style="--h:0.73;--i:3"></i><i style="--h:0.64;--i:4"></i><i style="--h:0.81;--i:5"></i><i style="--h:0.55;--i:6"></i><i style="--h:0.34;--i:7"></i><i style="--h:0.70;--i:8"></i><i style="--h:0.57;--i:9"></i><i style="--h:0.92;--i:10"></i><i style="--h:0.35;--i:11"></i><i style="--h:0.37;--i:12"></i><i style="--h:0.35;--i:13"></i><i style="--h:0.97;--i:14"></i><i style="--h:0.53;--i:15"></i><i style="--h:0.60;--i:16"></i><i style="--h:0.35;--i:17"></i><i style="--h:0.65;--i:18"></i><i style="--h:0.83;--i:19"></i></span>0:24</div>
+          <div class="pill song" aria-hidden="true"><img src="/img/app/cover.webp" alt="" width="96" height="96" loading="lazy">Saudade am Tejo</div>
+        </div>
+      </section>
 
-    <!-- Cloudflare proxies travel.marinpesa.dev and would rewrite every mailto
-         into an obfuscated placeholder plus a decoder script. Opt out, as on the
-         Lumiq page: the address is public anyway (imprint). -->
-    <!--email_off-->
-    <section class="notice" aria-labelledby="notice-title">
-      <h2 id="notice-title">
-        <span lang="de">Du hast TravelMap bisher im Browser benutzt?</span>
-        <span lang="en">Used TravelMap in the browser until now?</span>
-      </h2>
-      <p>
-        <span lang="de">Die Web-Version gibt es seit dem 27. September 2026 nicht mehr, TravelMap läuft jetzt nur noch als iPhone-App. Deine Karte, deine Freunde und deine Gruppen sind nicht verloren: Melde dich in der App mit demselben Google- oder Apple-Konto an, dann ist alles wieder da.</span>
-        <span lang="en">The web version was retired on 27 September 2026, TravelMap now runs as an iPhone app only. Your map, your friends and your groups are not lost: sign in to the app with the same Google or Apple account and everything is back.</span>
-      </p>
-      <p class="notice-honest">
-        <span lang="de">Eine Android-Version gibt es derzeit nicht. Wenn du kein iPhone hast und an deine Daten möchtest, <a href="mailto:pesamarin81@gmail.com">schreib mir</a>.</span>
-        <span lang="en">There is no Android version at the moment. If you do not have an iPhone and want your data, <a href="mailto:pesamarin81@gmail.com">write to me</a>.</span>
-      </p>
-      <a class="notice-cta" data-store-link href="#">
-        <span lang="de">Zur App im App Store</span>
-        <span lang="en">Get the app on the App Store</span>
-      </a>
-    </section>
+      <section class="scene countries" id="countries" data-sky="night">
+        <div class="set" data-see data-stop=".05 .5" data-stop-s=".04 .5">
+          <div class="phone"><div class="screen"><img lang="de" src="/img/app/map-de.webp" width="880" height="1912" alt="Karte von Europa mit Pins und eingefärbten Ländern" loading="lazy"><img lang="en" src="/img/app/map-en.webp" width="880" height="1912" alt="Map of Europe with pins and coloured countries" loading="lazy"><svg class="map" viewBox="0 0 440 956" aria-hidden="true"></svg><img lang="de" src="/img/app/ui-de.webp" width="880" height="1912" alt="" loading="lazy"><img lang="en" src="/img/app/ui-en.webp" width="880" height="1912" alt="" loading="lazy"><div class="bar" aria-hidden="true"><b>9:41</b><span class="island"></span><svg viewBox="0 0 66 14" fill="currentColor"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6.500" width="3" height="6.500" rx="1"/><rect x="10" y="3.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><rect x="33.500" y=".500" width="27" height="12" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="35" y="2" width="24" height="9" rx="2"/><rect x="62" y="4.500" width="2" height="4" rx="1" opacity=".5"/></svg></div></div></div>
+          <div class="switch" role="group" aria-label="Ansicht / View"><button type="button" data-view="cities" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l5-3v16M10 21V3l9 4v14M13 9h2M13 13h2M13 17h2"/></svg><b>30</b><span lang="de">Städte</span><span lang="en">Cities</span></button><button type="button" data-view="countries" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><b>21</b><span lang="de">Länder</span><span lang="en">Countries</span></button></div>
+        </div>
+        <div class="say" data-see data-stop=".5 -.45" data-stop-s=".972 -.06, .972 1.04">
+          <h2><span lang="de"><i style="--n:0">Sieh</i> <i style="--n:1">zu,</i> <i style="--n:2">wie</i> <i style="--n:3">die</i> <i style="--n:4">Welt</i> <i class="gold" style="--n:5">aufleuchtet.</i></span><span lang="en"><i style="--n:0">Watch</i> <i style="--n:1">the</i> <i style="--n:2">world</i> <i style="--n:3">light</i> <i class="gold" style="--n:4">up.</i></span></h2>
+          <p><span lang="de">Jede Stadt zählt ihr Land gleich mit. Grün ist, wo du noch hinwillst, und wo du gelebt hast, bekommt eine eigene Farbe.</span><span lang="en">Every city counts its country too. Green is where you still want to go, and places you have lived in get a colour of their own.</span></p>
+        </div>
+      </section>
+
+      <section class="scene together" id="together" data-sky="dawn">
+        <div class="say" data-see data-stop=".5 -.1" data-stop-s=".972 -.06, .972 1.04">
+          <h2><span lang="de"><i style="--n:0">Eine</i> <i style="--n:1">Karte</i> <i style="--n:2">für</i> <i class="gold" style="--n:3">euch</i> <i class="gold" style="--n:4">alle.</i></span><span lang="en"><i style="--n:0">One</i> <i style="--n:1">map</i> <i style="--n:2">for</i> <i class="gold" style="--n:3">all</i> <i class="gold" style="--n:4">of</i> <i class="gold" style="--n:5">you.</i></span></h2>
+          <p><span lang="de">Verbindet euch per Einladungslink und füllt eine Gruppenkarte gemeinsam. Jeder Pin zeigt, wer da war.</span><span lang="en">Connect through an invite link and fill a group map together. Every pin shows who was there.</span></p>
+          <div class="people" role="group" aria-label="Freunde / Friends"><button type="button" data-who="LH" aria-pressed="false" style="--c:#3b82f6"><i>LH</i>Lena</button><button type="button" data-who="JB" aria-pressed="false" style="--c:#8b5cf6"><i>JB</i>Jonas</button><button type="button" data-who="MO" aria-pressed="false" style="--c:#06b6d4"><i>MO</i>Mira</button></div>
+        </div>
+        <div class="set" data-see data-stop=".94 .6" data-stop-s=".04 .5">
+          <div class="phone"><div class="screen"><img lang="de" src="/img/app/group-de.webp" width="880" height="1912" alt="Gruppenkarte Interrail Sommer" loading="lazy"><img lang="en" src="/img/app/group-en.webp" width="880" height="1912" alt="Group map Interrail Summer" loading="lazy"><svg class="map" viewBox="0 0 440 956" aria-hidden="true"></svg><div class="bar" aria-hidden="true"><b>9:41</b><span class="island"></span><svg viewBox="0 0 66 14" fill="currentColor"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6.500" width="3" height="6.500" rx="1"/><rect x="10" y="3.500" width="3" height="9.500" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><rect x="33.500" y=".500" width="27" height="12" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="35" y="2" width="24" height="9" rx="2"/><rect x="62" y="4.500" width="2" height="4" rx="1" opacity=".5"/></svg></div></div></div>
+        </div>
+      </section>
+
+      <section class="free" data-sky="night" data-stop=".96 .3" data-stop-s=".972 .04, .972 .9">
+        <h2 class="sr"><span lang="de">Was TravelMap nicht hat</span><span lang="en">What TravelMap does not have</span></h2>
+        <ul>
+          <li data-see><span lang="de"><i style="--n:0">Kein</i> <i class="gold" style="--n:1">Abo.</i></span><span lang="en"><i style="--n:0">No</i> <i class="gold" style="--n:1">subscription.</i></span></li>
+          <li data-see><span lang="de"><i style="--n:0">Keine</i> <i class="gold" style="--n:1">Werbung.</i></span><span lang="en"><i style="--n:0">No</i> <i class="gold" style="--n:1">ads.</i></span></li>
+          <li data-see><span lang="de"><i style="--n:0">Kein</i> <i class="gold" style="--n:1">Tracking.</i></span><span lang="en"><i style="--n:0">No</i> <i class="gold" style="--n:1">tracking.</i></span></li>
+        </ul>
+        <p class="off" data-see><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 13.2v-1.500L13.400 6.800V2.600a1.400 1.400 0 0 0-2.800 0v4.200L2.500 11.700v1.500l8.100-2.500v5.600l-2.300 1.700v1.300l3.700-1.100 3.700 1.100V18l-2.300-1.700v-5.600z"/></svg><span lang="de">Und auch kein Netz nötig: Fast 70.000 Orte stecken in der App. Eintragen klappt sogar im Flugzeug.</span><span lang="en">No signal needed either: almost 70,000 places ship inside the app. You can add pins from your plane seat.</span></p>
+      </section>
+
+      <section class="landing" id="get" data-sky="night">
+        <div class="icon" data-dock><i></i><i></i><img src="/icons/icon-512-v4.png" alt="" width="512" height="512" loading="lazy"></div>
+        <div data-see>
+          <h2><span lang="de"><i style="--n:0">Dein</i> <i style="--n:1">ganzes</i> <i style="--n:2">Leben</i> <i style="--n:3">in</i> <i class="gold" style="--n:4">Pins.</i></span><span lang="en"><i style="--n:0">Your</i> <i style="--n:1">whole</i> <i style="--n:2">life</i> <i style="--n:3">in</i> <i class="gold" style="--n:4">pins.</i></span></h2>
+          <a class="store" data-store-link href="#"><img lang="de" src="/app-store-badge-de.svg" alt="Laden im App Store" width="135" height="40" loading="lazy"><img lang="en" src="/app-store-badge-en.svg" alt="Download on the App Store" width="135" height="40" loading="lazy"></a>
+          <p class="note"><span lang="de">Kostenlos für iPhone, ab iOS 16.4.</span><span lang="en">Free for iPhone, iOS 16.4 or later.</span></p>
+        </div>
+      </section>
+    </div>
   </main>
 
+  <!-- Cloudflare proxies travel.marinpesa.dev and would rewrite every mailto
+       into an obfuscated placeholder plus a decoder script. Opt out, as on the
+       Lumiq page: the address is public anyway (imprint). -->
+  <!--email_off-->
   <footer class="foot">
-    <nav class="legal" lang="de" aria-label="Rechtliches">
-      <a href="/privacy.html#privacy">Datenschutz</a>
-      <a href="/privacy.html#imprint">Impressum</a>
-      <a href="/support.html">Support</a>
-      <a href="mailto:pesamarin81@gmail.com">Kontakt</a>
+    <nav class="board" data-see aria-label="Footer">
+      <p class="cols" aria-hidden="true"><span lang="de">Abflug</span><span lang="en">Departures</span><span>Gate</span></p>
+      <ul><li lang="de"><a href="/privacy.html#privacy" aria-label="Datenschutz"><span class="flaps" aria-hidden="true"><span class="time">09:41</span><span class="dest"><i>D</i><i>A</i><i>T</i><i>E</i><i>N</i><i>S</i><i>C</i><i>H</i><i>U</i><i>T</i><i>Z</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">A1</span></span></a></li><li lang="en"><a href="/privacy.html#privacy" aria-label="Privacy"><span class="flaps" aria-hidden="true"><span class="time">09:41</span><span class="dest"><i>P</i><i>R</i><i>I</i><i>V</i><i>A</i><i>C</i><i>Y</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">A1</span></span></a></li><li lang="de"><a href="/privacy.html#imprint" aria-label="Impressum"><span class="flaps" aria-hidden="true"><span class="time">10:05</span><span class="dest"><i>I</i><i>M</i><i>P</i><i>R</i><i>E</i><i>S</i><i>S</i><i>U</i><i>M</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">A2</span></span></a></li><li lang="en"><a href="/privacy.html#imprint" aria-label="Legal notice"><span class="flaps" aria-hidden="true"><span class="time">10:05</span><span class="dest"><i>L</i><i>E</i><i>G</i><i>A</i><i>L</i><i>&nbsp;</i><i>N</i><i>O</i><i>T</i><i>I</i><i>C</i><i>E</i><i>&nbsp;</i></span><span class="gate">A2</span></span></a></li><li lang="de"><a href="/support.html" aria-label="Support"><span class="flaps" aria-hidden="true"><span class="time">10:30</span><span class="dest"><i>S</i><i>U</i><i>P</i><i>P</i><i>O</i><i>R</i><i>T</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">B1</span></span></a></li><li lang="en"><a href="/support.html" aria-label="Support"><span class="flaps" aria-hidden="true"><span class="time">10:30</span><span class="dest"><i>S</i><i>U</i><i>P</i><i>P</i><i>O</i><i>R</i><i>T</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">B1</span></span></a></li><li lang="de"><a href="mailto:pesamarin81@gmail.com" aria-label="Kontakt"><span class="flaps" aria-hidden="true"><span class="time">11:15</span><span class="dest"><i>K</i><i>O</i><i>N</i><i>T</i><i>A</i><i>K</i><i>T</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">B4</span></span></a></li><li lang="en"><a href="mailto:pesamarin81@gmail.com" aria-label="Contact"><span class="flaps" aria-hidden="true"><span class="time">11:15</span><span class="dest"><i>C</i><i>O</i><i>N</i><i>T</i><i>A</i><i>C</i><i>T</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">B4</span></span></a></li><li lang="de"><a href="#start" aria-label="Nach oben"><span class="flaps" aria-hidden="true"><span class="time">12:00</span><span class="dest"><i>N</i><i>A</i><i>C</i><i>H</i><i>&nbsp;</i><i>O</i><i>B</i><i>E</i><i>N</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">C7</span></span></a></li><li lang="en"><a href="#start" aria-label="Back to top"><span class="flaps" aria-hidden="true"><span class="time">12:00</span><span class="dest"><i>B</i><i>A</i><i>C</i><i>K</i><i>&nbsp;</i><i>T</i><i>O</i><i>&nbsp;</i><i>T</i><i>O</i><i>P</i><i>&nbsp;</i><i>&nbsp;</i></span><span class="gate">C7</span></span></a></li></ul>
     </nav>
-    <nav class="legal" lang="en" aria-label="Legal">
-      <a href="/privacy.html#privacy">Privacy</a>
-      <a href="/privacy.html#imprint">Legal notice</a>
-      <a href="/support.html">Support</a>
-      <a href="mailto:pesamarin81@gmail.com">Contact</a>
-    </nav>
-    <p class="fine">TravelMap, 2026 Marin Pesa</p>
+    <p class="huge" aria-hidden="true">TravelMap</p>
+    <p class="fine"><span>© 2026 Marin Pesa</span><span lang="de">Die Fotos in der Beispiel-Story sind mit KI erstellt, Namen und Song sind erfunden. Kartendaten: OpenStreetMap-Mitwirkende, Natural Earth, GeoNames.</span><span lang="en">The photos in the sample story were made with AI, names and song are invented. Map data: OpenStreetMap contributors, Natural Earth, GeoNames.</span></p>
   </footer>
   <!--/email_off-->
+  <script type="module" src="/js/home.js?v=1"></script>
 </body>
 </html>

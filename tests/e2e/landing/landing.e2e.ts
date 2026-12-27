@@ -13,11 +13,13 @@ test.describe('landing page', () => {
     await expect(screen.getByText('Deine Reisen auf einer Weltkarte.')).toBeHidden();
   });
 
-  test('both calls to action lead to the App Store', async ({ app, browser }) => {
+  test('every call to action leads to the App Store', async ({ app, browser }) => {
     await app.open('/');
 
     await expect(browser.locator('#store')).toHaveAttribute('href', store);
-    await expect(browser.locator('[data-store-link]')).toHaveAttribute('href', store);
+    await expect(browser.locator('.get')).toHaveAttribute('href', store);
+    await expect(browser.locator('.more a')).toHaveAttribute('href', store);
+    await expect(browser.locator('.landing .store')).toHaveAttribute('href', store);
   });
 
   test('an invite link explains how to accept it', async ({ app, screen }) => {

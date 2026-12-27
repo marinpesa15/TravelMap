@@ -9,6 +9,7 @@ iOS app (Capacitor 8, WKWebView) with a vanilla JS frontend, MapLibre + bundled 
 - UI text exists in German and English (`js/i18n.js`). German uses "du". No em or en dashes in UI or website copy.
 - Tests: `npm test` (vitest), Firestore rules: `npm run test:rules`. Pure logic lives in `*-logic.js` files so it can be tested without DOM.
 - Design docs and plans live in `docs/superpowers/specs` and `docs/superpowers/plans`.
+- Landing page: `landing/index.html` holds all texts, `home.css` the look, `js/hero.js` (globe, intro, city field), `js/scenes.js` (phone sections), `js/route.js` (golden route). Data in `landing/data/` comes from `scripts/build-landing-data.mjs`, `map.json` and `img/app/` are captures of the app with demo data. Bump `?v=` on every changed JS and CSS import, also inside the modules.
 - Release: bump `APP_VERSION` in `js/version.js` with `MARKETING_VERSION` in Xcode. Update `landing/app-version.json` only once the build is live in the App Store.
 
 ## Stories, Storage and Functions (2.0)
